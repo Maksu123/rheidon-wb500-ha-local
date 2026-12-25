@@ -1,0 +1,6 @@
+configuration:
+  max_current:
+    name: Maximum current (A)
+    description: >-
+      Highest current your fuses and wiring allow, 6-16 A. Below 16 A the
+      Plug Now and MAX modes and Plug to Start are not available.

@@ -1,0 +1,20 @@
+# Standalone install, without the Home Assistant add-on system.
+# Settings go in .env, see .env.example.
+services:
+  rheidon_wb500:
+    build: ./rheidon_wb500
+    image: rheidon_wb500:local
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${APP_PORT}:9001"
+    volumes:
+      - data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 9001), 2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  data:

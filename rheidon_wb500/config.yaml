@@ -1,0 +1,22 @@
+name: Rheidon WB500
+version: "1.4.0"
+slug: rheidon_wb500
+description: Local control of the Rheidon WB500 charger (start, stop, current, measurements)
+url: https://github.com/Maksu123/rheidon-wb500-local
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+services:
+  - mqtt:need
+ports:
+  9001/tcp: 9001
+ports_description:
+  9001/tcp: Web interface port
+watchdog: tcp://[HOST]:[PORT:9001]
+options:
+  max_current: 16
+schema:
+  max_current: int(6,16)
